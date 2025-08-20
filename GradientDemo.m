@@ -6,6 +6,8 @@ rho0=0.05;
 rho=0.5;
 % rhoMin=0.5; % minimum non-zero fraction of rho in a block
 rhoMin=1;
+ngrads=2;
+ThresFrac=0.1; % threshold fraction for the gradient matrix
 
 Lab=repmat(1:K,[V/K,1]);Lab=Lab(:);
 
@@ -27,7 +29,7 @@ S = corrcoef(Y);
 
 % subplot(2,2,1);imagesc(Sig,[-0.1,min(1,rho*2)]);axis image;colorbar
 subplot(2,3,1);imagesc(S,[-0.1,min(1,rho*2)]);axis image;colorbar
-grmat_top = keep_top(S, 0.1);
+grmat_top = keep_top(S, ThresFrac);
 % grmat_top(grmat_top > 0) = grmat_top(grmat_top > 0) - (3/2)*mean(grmat_top(grmat_top > 0));
 subplot(2,3,2);imagesc(grmat_top,[-0.1,min(1,rho*2)]);axis image;colorbar
 grmat_grad = normalized_angle(grmat_top);
@@ -76,7 +78,7 @@ legend off;
 title('Gradients')
 % subplot(2,2,4); plot(V(:,1),V(:,2), '*')
 % xlim
-fullscreen
+
 % plot(grmat_grad*V(:,1), grmat_grad*V(:,2), '*')
 BigFont(25)
 
